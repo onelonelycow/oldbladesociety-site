@@ -423,15 +423,15 @@ body.txing::after{display:none}
 /* ===== One-line publish switch: tales listed here are open to everyone. ===== */
 /* Tales open to everyone, in the order they were posted on Instagram. The tree grows in this order and numbers tales by it.
    Tales not listed are hidden from the public (the owner sees them at the top as drafts). */
-const POSTED = [1,2,4,8,9,10,5,3,13,11,12,6,15,7,20,22,23,25,28,26,27,34,36,35];
+const POSTED = [1,2,4,8,9,10,5,3,13,11,12,6,15,7,20,22,23,25,28,26,27,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53];
 /* Never shown anywhere (tests, retired). */
 const HIDDEN = [17];
 
 const IG = "https://www.instagram.com/oldbladesociety/";
-const ACC = {1:"#c9a14a",2:"#d0603a",3:"#d8b45a",4:"#8fa37a",5:"#b2453a",6:"#c0703a",7:"#4f9a8a",8:"#c4572e",9:"#b88ac0",10:"#c9a14a",11:"#6fa0c8",12:"#b0503c",13:"#8c6aa8",14:"#d4b48a",15:"#b58a3c",16:"#d6904a",17:"#6aa8a0",18:"#d4a24a",19:"#c87a3a",20:"#c9a14a",21:"#5fb0b0",22:"#e07a3a",23:"#6f9a5a",25:"#b8483a",26:"#d0603a",27:"#8fa37a",28:"#5f8fb0",34:"#3f6fc0",35:"#8c6aa8",36:"#6fa0c8"};
+const ACC = {1:"#c9a14a",2:"#d0603a",3:"#d8b45a",4:"#8fa37a",5:"#b2453a",6:"#c0703a",7:"#4f9a8a",8:"#c4572e",9:"#b88ac0",10:"#c9a14a",11:"#6fa0c8",12:"#b0503c",13:"#8c6aa8",14:"#d4b48a",15:"#b58a3c",16:"#d6904a",17:"#6aa8a0",18:"#d4a24a",19:"#c87a3a",20:"#c9a14a",21:"#5fb0b0",22:"#e07a3a",23:"#6f9a5a",25:"#b8483a",26:"#d0603a",27:"#8fa37a",28:"#5f8fb0",34:"#3f6fc0",35:"#8c6aa8",36:"#6fa0c8",37:"#c98a3a",38:"#d4a24a",39:"#a8483a",40:"#5fa06a",41:"#7a5ab0",42:"#d6904a",43:"#b0403c",44:"#c07a3a",45:"#6f9ab8",46:"#c9a14a",47:"#5fb08a",48:"#b89a5a",49:"#6fa0c8",50:"#a0a8b8",51:"#8c6aa8",52:"#d0703a",53:"#3fb0a8"};
 
 /* Chapters unseal when their sequel is posted: "parentTale:chapterId" -> sequel tale number (that tale must also be in POSTED). */
-const RELEASED = { "1:orders-war": 25, "2:blade-will": 26, "4:beast-collector": 27, "11:land-claims": 36, "13:it-finds": 35 /* , "22:fully-grown": 24 */ };
+const RELEASED = { "1:orders-war": 25, "2:blade-will": 26, "4:beast-collector": 27, "11:land-claims": 36, "13:it-finds": 35, "38:ring-price": 39, "38:beast-ring": 40, "38:shadow-ring": 41, "38:hourglass-ring": 42, "45:amulet-combo": 46 /* , "22:fully-grown": 24 */ };
 const EPS = [
  {n:1,t:"The Six Oaths",hook:"The Old King Is Dead. Which Order Do You And Bro Swear To?",
   o:["The Dawn Watch","The Frost Oath","The Rose Court","The Tide Sworn","The Grave Wardens","The Hex Circle"],
@@ -627,6 +627,95 @@ const EPS = [
   s:["Ember Skin & An Ash-Hound Pack","Real Wings & A Cloud Hawk","An Island That Obeys You","Glowing Skin & Night Sight","Ice Armour & A Frost Bear","Bark Horns & A Blood Stag"],
   cap:["Years have passed since the exile. Stay long enough and the wild country starts making you one of its own."],
   next:[["exile-army","The Outcast Host","Every outcast in the land starts gathering around the two of you."]]},
+ {n:37,t:"The Bounty Board",hook:"Six New Bounties. Which One Are You And Your Bro Taking?",
+  o:["The Gravel King", "Old Lanternjaw", "The Widow Of Thornhill", "The Rust Minotaur", "Skreeva", "The Pale Shepherd"],
+  s:["Reward: A Royal Warhorse", "Reward: A Knighthood", "Reward: The Orchard Lands", "Reward: 1,000 Gold", "Reward: A Dragonglass Sword", "Reward: The King's Pardon"],
+  cap:["Six new bounties went up on the board at dawn, each with a reward worth dying for. Which one are you and your bro taking?"],
+  next:[["bounty-hunt", "The Trail Goes Cold", "Three days into the hunt, the tracks stop dead in the middle of an open field."],
+        ["bounty-paid", "Paid In Full", "You drag the bounty back to town. The one who posted it is nowhere to be found."]]},
+ {n:38,t:"The Dead King's Rings",hook:"Six Rings On The Dead King's Hand. Pick One. You Can Never Take It Off.",parts:6,
+  o:["The Ember Ring", "The Tide Ring", "The Shadow Ring", "The Beast Ring", "The Stone Ring", "The Hourglass Ring"],
+  s:["Command Fire", "Command The Water", "Turn Invisible", "Command Any Beast", "Unbreakable Skin", "Freeze Time For 10 Seconds"],
+  cap:["Six rings still sit on the dead king's hand, each holding a power no living man should own. Slip one on and it is yours forever. Which ring are you taking?"],
+  next:[["ring-price", "The Ring Wants Something Back", "The ring is on, and the power is yours. Now it wants something back."],
+        ["beast-ring", "The Beast Ring", "You raise the Beast Ring to the mountains, and something enormous answers."],
+        ["shadow-ring", "The Shadow Ring", "Nobody can see you anymore. Where do you go first?"],
+        ["hourglass-ring", "The Hourglass Ring", "The world stops for ten seconds. What do you do with them?"],
+        ["king-wakes", "The Dead King Wakes", "Six rings are gone from his hand. The dead king has noticed."]]},
+ {n:39,t:"The Ring Wants Something Back",hook:"The Ring Is On. Now It Wants Something Back.",
+  o:["The Ember Ring", "The Tide Ring", "The Shadow Ring", "The Beast Ring", "The Stone Ring", "The Hourglass Ring"],
+  s:["You Can Never Touch Anyone Again", "The Sea Is Calling You Home", "You're Fading Forever", "You're Turning Into One Of Them", "Your Heart Turns To Stone", "Every Stop Costs You A Year"],
+  cap:["No power is free, and the dead king's rings always collect. The ring on your hand has started taking its price. Which one are you still wearing?"]},
+ {n:40,t:"The Beast Ring",hook:"You Took The Beast Ring. You Raise It. Which Beast Answers Your Call?",
+  o:["Frostfang", "The Storm Stag", "The Star Owl", "The Ember Wolf", "The Mire King", "The Forest Mammoth"],
+  cap:["You took the Beast Ring and raised it to the wild. Across the realm, six great beasts heard the call. Which one comes to you?"]},
+ {n:41,t:"The Shadow Ring",hook:"You Took The Shadow Ring. Nobody Can See You. Where Do You Go First?",
+  o:["The King's Treasury", "The Enemy War Council", "The Dragon's Hoard", "The Assassins' Guild", "The Royal Dungeon", "The Witch's Tower"],
+  cap:["You took the Shadow Ring, and the world can no longer see you. Every locked door in the realm is open to you now. Where do you go first?"]},
+ {n:42,t:"The Hourglass Ring",hook:"The World Stops For 10 Seconds. What Do You Do With It?",
+  o:["Steal The King's Crown", "Catch The Arrow", "Empty The Royal Vault", "Escape The Axe", "Swap The Poisoned Cup", "Win The Duel"],
+  cap:["You took the Hourglass Ring. Turn it once and the whole world freezes for ten seconds. Only ten. What do you do with them?"]},
+ {n:43,t:"The Cursed Armoury",hook:"Every Weapon Here Is Cursed. Which Curse Can You Live With?",
+  o:["Bloodthirst", "Rimebiter", "The Whisperer", "Gravecaller", "Sunbreaker", "Mirrorfang"],
+  s:["Must Draw Blood Every Night", "Your Hands Never Thaw", "It Never Stops Talking", "The Dead Follow You Home", "You Can Never Sleep Again", "Your Reflection Is Someone Else"],
+  cap:["Every weapon in this armoury is legendary, and every one is cursed. You can only leave with one. Which curse can you live with?"],
+  next:[["curse-grows", "The Curse Grows", "A year later, the curse is worse than the armourer ever told you."],
+        ["curse-breaker", "The Curse Breaker", "Rumour says one smith can lift any curse. Her price is the weapon itself."]]},
+ {n:44,t:"The Hungry Road",hook:"You're Starving. Who Do You Let Cook?",
+  o:["The Swamp Witch", "The Orc War-Chef", "The Dwarf Brewmaster", "The Elven Chef", "The Pirate Cook", "The Dragon"],
+  s:["Swamp Crawfish Boil", "Spit-Roasted Boar Ribs", "Beef And Ale Pie", "Honey-Roast Pheasant", "Garlic Butter Kraken", "Flame-Seared Mountain Lamb"],
+  cap:["Three days on the road with no food, and six strange cooks offer you a meal. Only one of them is getting your trust. Who are you letting cook?"],
+  next:[["second-helping", "The Second Helping", "The meal was the best of your life. Then the cook asks for payment."],
+        ["cooks-feast", "The Cooks' Feast", "All six cooks are invited to the king's table, and only one will cook again."]]},
+ {n:45,t:"The Lost Amulets",hook:"Six Lost Amulets, Each Hidden Somewhere Deadly. Pick One. It Never Comes Off.",
+  o:["The Wolf Amulet", "The Raven Amulet", "The Skull Amulet", "The Sun Amulet", "The Storm Amulet", "The Moon Amulet"],
+  s:["Become A Wolf At Will", "Grow Wings And Fly", "Speak With The Dead", "Heal Any Wound", "Call Down Lightning", "Walk Through Walls"],
+  cap:["Six amulets were hidden in the deadliest places in the realm. Find one and it is bound to you forever. Which one are you going after?"],
+  next:[["amulet-combo", "Ring And Amulet", "Wear the right ring with the right amulet, and something far worse wakes up."],
+        ["amulet-hunters", "The Amulet Hunters", "Word has spread that you found one. Now everyone wants it."]]},
+ {n:46,t:"Ring And Amulet",hook:"Six Rings. Six Amulets. Wear The Right Two Together And They Unlock Something Worse.",
+  o:["Ember Ring + Storm Amulet", "Tide Ring + Skull Amulet", "Beast Ring + Wolf Amulet", "Stone Ring + Sun Amulet", "Shadow Ring + Moon Amulet", "Hourglass Ring + Raven Amulet"],
+  s:["Rain Fire From The Sky", "Raise The Drowned Fleet", "Every Wolf Alive Obeys You", "Your Gaze Turns Enemies To Stone", "Become A Living Ghost", "Fly Through Frozen Time"],
+  cap:["The dead king's rings and the lost amulets were made to be worn together. Pair the right two and they unlock something neither could alone. Pick your combo."]},
+ {n:47,t:"The Witch's Potions",hook:"The Witch Has Six Potions. Each One Grants A Gift. Each One Takes Something Back.",
+  o:["Memory Wine", "Borrowed Time", "Mind Reader's Draught", "Skin-Changer's Elixir", "Dreamwalker's Tea", "Grave Water"],
+  s:["Relive Any Memory", "Undo Your Last Mistake", "Hear Every Thought Around You", "Become Anyone You Touch", "Walk Into Anyone's Dreams", "Come Back From Death Once"],
+  cap:["The witch sets six bottles on the table. Each grants a gift, and each takes something back. Choose carefully."],
+  next:[["potion-price", "The Witch Collects", "The gift was real. Tonight, the witch comes to collect."],
+        ["seventh-bottle", "The Seventh Bottle", "Behind the counter sits a seventh bottle, and the witch won't say what's in it."]]},
+ {n:48,t:"The Six Crowns",hook:"Every Crown Grants A Power. Every Power Takes Something Back. Which One Would You Wear?",
+  o:["The Glass Crown", "The Gilded Crown", "The Clockwork Crown", "The Drowned Crown", "The Antler Crown", "The Eclipse Crown"],
+  cap:["Six crowns, six thrones, six powers. Each one gives, and each one takes. Which one would you wear?"],
+  next:[["crown-court", "The Court Turns", "Your court bows to the crown. Then they start whispering."],
+        ["crown-war", "War Of Six Crowns", "The other five crowns have found their heads, and every one wants yours."]]},
+ {n:49,t:"The Birth Month Kingdoms",hook:"Your Birth Month Is The Kingdom You Rule. Find Yours.",
+  o:["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  s:["The Frost Kingdom", "The Kingdom Of Roses", "The Storm Kingdom", "The Blossom Kingdom", "The Beast Kingdom", "The Sun Kingdom", "The Ember Kingdom", "The Golden Harbour", "The Harvest Kingdom", "The Hollow Kingdom", "The Ash Kingdom", "The Star Kingdom"],
+  cap:["Twelve kingdoms, one for every month of the year. The month you were born is the kingdom you rule. Find yours."],
+  next:[["kingdom-army", "Your Kingdom's Army", "Every kingdom marches to war differently. Here is yours."],
+        ["kingdom-crown", "The High Throne", "Twelve rulers meet. Only one leaves as High King."]]},
+ {n:50,t:"The Sealed Door",hook:"Six Weapons Sealed Behind One Door. You Can Only Take One.",
+  o:["The Mirror Sword", "The Puppeteer's Glaive", "The Scribe's Spear", "The Bell Hammer", "The Anchor Flail", "The Paper Crane Bow"],
+  cap:["Long ago, six weapons were sealed behind a single door, and none who entered left with more than one. Now the door stands open before thee. Which wilt thou carry out?"],
+  next:[["door-closes", "The Door Closes", "The moment you step out, the door seals behind you. Something inside is still awake."],
+        ["weapon-war", "Six Wielders", "Five others walked out with the other weapons. You will meet them on the battlefield."]]},
+ {n:51,t:"The Chapel Of Masks",hook:"Six Masks Once Hung Here. You May Take Only One, And It Is Yours Forever.",
+  o:["The Liar's Mask", "The Hollow Mask", "The Forgotten Mask", "The Mask Of A Thousand Voices", "The Iron Mask", "The Dreamer's Mask"],
+  cap:["Long ago, six masks hung in a forgotten chapel. Each granted a gift, but whoever took one could never choose another. Which mask wilt thou claim forever?"],
+  next:[["mask-face", "The Face Beneath", "After a year, you try to take the mask off. Your own face is gone."],
+        ["mask-keeper", "The Chapel Keeper", "The keeper of the chapel returns, and he wants his masks back."]]},
+ {n:52,t:"The Harvest Feast",hook:"Six Feast Halls. One Seat Left At Each Table. Where Are You Eating Tonight?",
+  o:["The Dwarven Forge Hall", "The Elven Harvest Grove", "The Giant's Table", "The Goblin Night Market", "The Witch's Cottage", "The Knights' Victory Feast"],
+  s:["Spit-Roast Boar And Endless Ale", "Honey Bread Under The Old Oak", "A Turkey The Size Of A House", "Meat Pies, Chestnuts And Cider", "Pumpkin Pie And Cauldron Stew", "Pheasant, Pies And War Stories"],
+  cap:["On the night of the great harvest, six feast halls opened their doors, and at each table one seat was left empty. Thou may sit at only one. Where shall thou feast tonight?"],
+  next:[["feast-guest", "The Uninvited Guest", "Halfway through the feast, a stranger takes the empty seat beside you."],
+        ["feast-morning", "The Morning After", "You wake at dawn in a place you don't remember walking to."]]},
+ {n:53,t:"The Blind Witch's Inks",hook:"A Blind Witch Sells Six Enchanted Inks. Pick One.",
+  o:["The Ink Of Passage", "The Ink Of The Open Mind", "The Ink Of Mending", "The Ink Of Foresight", "The Ink Of The Titan", "The Ink Of A Thousand Faces"],
+  s:["Teleport Anywhere", "Read Every Mind", "Heal Any Wound", "See 10 Seconds Ahead", "Lift Anything", "Become Anyone"],
+  cap:["Deep in the night market sits a blind witch with six inks before her. Each grants a power, but only one may be thine. Which ink wilt thou wear?"],
+  next:[["ink-spreads", "The Ink Spreads", "A month later, the tattoo has grown past your wrist, and it is still growing."],
+        ["ink-witch", "What The Witch Saw", "The blind witch never needed eyes. She saw exactly who you would become."]]},
 ];
 const BY = Object.fromEntries(EPS.map(e=>[e.n,e]));
 
@@ -691,7 +780,7 @@ const draft = n => !POSTED.includes(n);
 /* Each tale is a series: Part I is the tale itself, then Part II and Part III (parts:4 adds a Part IV).
    chaptersOf returns the parts AFTER Part I: the first branch (or the sequel) is Part II, the last branch is the final part. */
 const chaptersOf = e => { const l = (e.sequel ? [["fully-grown", e.sequel.title.replace(/^Chapter II — /,""), e.sequel.blurb]] : []).concat(e.next||[]);
-  return e.parts===4 ? l.slice(0,3) : l.length>1 ? [l[0], l[l.length-1]] : l; };
+  return e.parts ? l.slice(0,e.parts-1) : l.length>1 ? [l[0], l[l.length-1]] : l; };
 const releasedAs = (n,id) => { const t = RELEASED[`${n}:${id}`]; return t && BY[t] && isOpen(t) ? t : 0; };
 
 /* ===== tree ===== */
@@ -791,14 +880,14 @@ function renderEp(n){
     <header class="hero">
       <div class="frame"><img src="${img(n,0)}" alt="Cover of tale ${n}, ${esc(e.t)}"></div>
       <div>
-        <div class="eyebrow">${SEQ[n]?`<a href="#ep-${SEQ[n]}">Tale ${roman(dn(SEQ[n]))}</a> · Part II`:"Tale "+roman(dn(n))}${e.lore?" · Lore":""}</div>
+        <div class="eyebrow">${SEQ[n]?`<a href="#ep-${SEQ[n]}">Tale ${roman(dn(SEQ[n]))}</a> · Part ${roman(Math.max(2,series.findIndex(x=>x[3]===n)+1))}`:"Tale "+roman(dn(n))}${e.lore?" · Lore":""}</div>
         <h1>${esc(e.t)}</h1>
         <p class="hook">${esc(e.hook)}</p>
         <button type="button" class="share" data-share="${n}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this tale</button>
       </div>
     </header>
     <section class="sec">
-      <h2>${e.lore?"The Plates":"The "+["","","","","","","Six","","Eight"][frames(e)]+" Choices"}</h2>
+      <h2>${e.lore?"The Plates":"The "+["","","","","","","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"][frames(e)]+" Choices"}</h2>
       <div class="strip" style="--cols:${frames(e)>6?4:frames(e)};--mcols:${frames(e)>6?2:frames(e)===4?2:3}" aria-label="${e.lore?"Carousel plates":"Choices"}">${opts}</div>
     </section>
     <section class="sec">
