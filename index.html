@@ -384,6 +384,32 @@ body.txing::after{display:none}
   .sound-btn svg{width:14px;height:14px}
   .sound-btn.on{opacity:.85}
 }
+
+/* ===== The Armoury ===== */
+.armoury{max-width:1000px;margin:0 auto;padding:28px 0 72px}
+.armoury h1{font-family:var(--f-deco,var(--f-title));color:var(--gilt);font-size:clamp(30px,6vw,52px);text-align:center;margin:8px 0 4px;text-wrap:balance}
+.armoury .lede{max-width:60ch;margin:0 auto 34px;text-align:center;color:var(--vellum);opacity:.9}
+.armoury section{border-top:1px solid var(--line);padding:30px 0 10px}
+.armoury h2{font-family:var(--f-title);color:var(--gilt);font-size:clamp(18px,3vw,24px);letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;text-wrap:balance}
+.armoury .sub{color:var(--vellum-dim);margin:0 0 20px;max-width:62ch}
+.armoury .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.armoury figure{margin:0;min-width:0}
+.armoury figure img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line);background:var(--ink-2)}
+.armoury figcaption{font-family:var(--f-title);font-size:12px;letter-spacing:.08em;color:var(--vellum);margin-top:6px;text-transform:uppercase}
+.armoury .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.armoury .cards img{display:block;width:100%;aspect-ratio:11/15;object-fit:cover;border-radius:10px;box-shadow:0 8px 24px var(--shadow)}
+.armoury .cta{display:inline-flex;align-items:center;gap:8px;margin:20px 0 6px;padding:11px 20px;border:1px solid var(--gilt);color:var(--ink);background:var(--gilt);font-family:var(--f-title);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.armoury .cta:hover{background:var(--gilt-hi)}
+.armoury .cta[aria-disabled="true"]{background:transparent;color:var(--gilt);cursor:default;opacity:.75}
+.armoury .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.armoury .tier{border:1px solid var(--line);background:rgba(0,0,0,.22);padding:18px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.armoury .tier h3{font-family:var(--f-title);color:var(--gilt);letter-spacing:.1em;text-transform:uppercase;font-size:16px;margin:0}
+.armoury .tier .price{font-family:var(--f-title);color:var(--vellum);font-size:22px;font-variant-numeric:tabular-nums}
+.armoury .tier ul{margin:0;padding-left:18px;color:var(--vellum)}
+.armoury .tier li{margin:2px 0}
+.armoury .tier.best{border-color:var(--gilt)}
+.crest .armlink{display:inline-block;margin-top:14px;font-family:var(--f-title);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gilt);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.crest .armlink:hover{color:var(--gilt-hi)}
 </style>
 </head><body>
 
@@ -820,6 +846,7 @@ function renderTree(){
       <h1>The Tree of Tales</h1>
       <div class="rule">✦</div>
       <p>Every journey begins with a single choice — choose yours, and see where the road leads.</p>
+      <a class="armlink" href="#armoury">The Armoury · Prints, cards &amp; membership</a>
     </header>
     <div class="tree">${rows}</div>
     <svg class="roots" viewBox="0 0 560 150" aria-hidden="true">
@@ -1175,13 +1202,42 @@ document.addEventListener("click", async ev=>{
   catch{ prompt("Copy this link:", url); }
 });
 
-/* ===== router (plain #name hashes: #tree, #ep-22, #results) ===== */
+
+/* ===== The Armoury (prints, collector cards, membership) ===== */
+const SHOP_URL = "";   // Printful storefront link — fill in once the shop is live
+const KOFI_URL = "";   // Ko-fi membership page — fill in once it is live
+const PRINTS = [["01_the_dead_kings_rings","The Dead King's Rings"],["02_the_blind_witchs_inks","The Blind Witch's Inks"],["03_the_ferryman_of_the_dead","The Ferryman of the Dead"],["04_seven_titans_sleep","Seven Titans Sleep"],["05_pip","Pip"],["06_gerald","Gerald"],["07_bartholomew","Bartholomew"],["08_the_hollow_world","The Hollow World"],["09_the_painted_world","The Painted World"],["10_the_cathedral_king","The Cathedral King"],["11_the_root_mother","The Root Mother"],["12_the_moon_moth","The Moon Moth"],["13_the_griffin","The Griffin"],["14_the_lost_amulets","The Lost Amulets"],["15_the_retiring_wizard","The Retiring Wizard"]];
+const CARDS = [["inks_1_passage","The Ink of Passage"],["gauntlets_3_reaper","The Reaper's Gauntlet"],["familiars_6_gerald","Gerald"],["card_back","The Society's seal"]];
+const TIERS = [
+  {name:"Squire",price:"$3 / month",perks:["Vote on which tale gets its sequel","A monthly pack of phone wallpapers","Your name on the Roll of the Society"]},
+  {name:"Knight",price:"$7 / month",best:true,perks:["Everything a Squire has","See every new tale a day early","Full-size art downloads","Members-only lore entries"]},
+  {name:"Keeper",price:"$15 / month",perks:["Everything a Knight has","Name a choice in a future tale","A printed collector card each season"]}];
+function armBtn(url,label,soon){ return url?`<a class="cta" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`:`<span class="cta" aria-disabled="true">${soon}</span>`; }
+function renderArmoury(){
+  app.innerHTML = `<div class="armoury">
+    <nav class="topnav"><a href="#tree">← The Tree</a><a href="${IG}" target="_blank" rel="noopener">Instagram ↗</a></nav>
+    <div class="eyebrow" style="text-align:center;margin-top:18px;--acc:var(--gilt)">Old Blade Society</div>
+    <h1>The Armoury</h1>
+    <p class="lede">The paintings behind every tale, struck as prints and collector cards, and a seat at the Society's table for those who wish to shape what comes next.</p>
+    <section><h2>Prints</h2><p class="sub">Museum-grade posters of the tales travellers fought over most. 18×24 and 12×16, printed to order.</p>
+      <div class="grid">${PRINTS.map(([f,t])=>`<figure><img src="img/armoury/${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>
+      ${armBtn(SHOP_URL,"Enter the print shop","The shop opens soon")}</section>
+    <section><h2>Collector Cards</h2><p class="sub">Every choice you have ever made, as a card: the item, its power, and the tale it came from, with the Society's seal on the back.</p>
+      <div class="cards">${CARDS.map(([f,t])=>`<figure><img src="img/armoury/card_${f}.jpg" alt="${esc(t)}" loading="lazy" decoding="async"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>
+      ${armBtn(SHOP_URL,"Claim your cards","Cards arrive soon")}</section>
+    <section><h2>Join the Society</h2><p class="sub">Every tale stays free. Members go deeper: they vote on what happens next, see new tales first, and have their names kept on the Roll.</p>
+      <div class="tiers">${TIERS.map(t=>`<div class="tier${t.best?" best":""}"><h3>${t.name}</h3><div class="price">${t.price}</div><ul>${t.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>
+      ${armBtn(KOFI_URL,"Take the oath","The doors open soon")}</section>
+  </div>`;
+}
+/* ===== router (plain #name hashes: #tree, #ep-22, #results, #armoury) ===== */
 const app = document.getElementById("app"), bd = document.getElementById("bd");
 function route(){
   const m = /^#ep-(\d+)$/.exec(location.hash);
   S.note = "";
   if (m) { renderEp(+m[1]); window.scrollTo(0,0); }
   else if (location.hash==="#results") { renderResults(); window.scrollTo(0,0); }
+  else if (location.hash==="#armoury") { renderArmoury(); window.scrollTo(0,0); }
   else renderTree();
 }
 window.addEventListener("hashchange", route);
