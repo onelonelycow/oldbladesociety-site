@@ -408,6 +408,7 @@ body.txing::after{display:none}
 .armoury .tier ul{margin:0;padding-left:18px;color:var(--vellum)}
 .armoury .tier li{margin:2px 0}
 .armoury .tier.best{border-color:var(--gilt)}
+.armoury .roll{columns:2 180px;margin:0;padding-left:18px;color:var(--vellum)}
 .crest .armlink{display:inline-block;margin-top:14px;font-family:var(--f-title);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gilt);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
 .crest .armlink:hover{color:var(--gilt-hi)}
 </style>
@@ -846,7 +847,7 @@ function renderTree(){
       <h1>The Tree of Tales</h1>
       <div class="rule">✦</div>
       <p>Every journey begins with a single choice — choose yours, and see where the road leads.</p>
-      <a class="armlink" href="#armoury">The Armoury · Prints, cards &amp; membership</a>
+      ${(typeof ARMOURY_LIVE!=="undefined"&&ARMOURY_LIVE)||S.owner?'<a class="armlink" href="#armoury">The Armoury · Prints, cards &amp; membership</a>':""}
     </header>
     <div class="tree">${rows}</div>
     <svg class="roots" viewBox="0 0 560 150" aria-hidden="true">
@@ -1204,6 +1205,7 @@ document.addEventListener("click", async ev=>{
 
 
 /* ===== The Armoury (prints, collector cards, membership) ===== */
+const ARMOURY_LIVE = false; // flip to true to show the Armoury link on the Tree
 const SHOP_URL = "";   // Printful storefront link — fill in once the shop is live
 const KOFI_URL = "";   // Ko-fi membership page — fill in once it is live
 const PRINTS = [["01_the_dead_kings_rings","The Dead King's Rings"],["02_the_blind_witchs_inks","The Blind Witch's Inks"],["03_the_ferryman_of_the_dead","The Ferryman of the Dead"],["04_seven_titans_sleep","Seven Titans Sleep"],["05_pip","Pip"],["06_gerald","Gerald"],["07_bartholomew","Bartholomew"],["08_the_hollow_world","The Hollow World"],["09_the_painted_world","The Painted World"],["10_the_cathedral_king","The Cathedral King"],["11_the_root_mother","The Root Mother"],["12_the_moon_moth","The Moon Moth"],["13_the_griffin","The Griffin"],["14_the_lost_amulets","The Lost Amulets"],["15_the_retiring_wizard","The Retiring Wizard"]];
@@ -1213,6 +1215,17 @@ const TIERS = [
   {name:"Knight",price:"$7 / month",best:true,perks:["Everything a Squire has","See every new tale a day early","Full-size art downloads","Members-only lore entries"]},
   {name:"Keeper",price:"$15 / month",perks:["Everything a Knight has","Name a choice in a future tale","A printed collector card each season"]}];
 function armBtn(url,label,soon){ return url?`<a class="cta" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`:`<span class="cta" aria-disabled="true">${soon}</span>`; }
+
+/* ===== The Roll of the Society (member names; filled from Ko-fi once live) ===== */
+const ROLL = { Keeper: [], Knight: [], Squire: [] };
+function renderRoll(){
+  const sec = (rank) => `<section><h2>${rank}s</h2>${ROLL[rank].length?`<ul class="roll">${ROLL[rank].map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:`<p class="sub">No ${rank.toLowerCase()}s have taken the oath yet.</p>`}</section>`;
+  app.innerHTML = `<div class="armoury"><nav class="topnav"><a href="#armoury">← The Armoury</a><a href="#tree">The Tree</a></nav>
+    <div class="eyebrow" style="text-align:center;margin-top:18px;--acc:var(--gilt)">Old Blade Society</div>
+    <h1>The Roll of the Society</h1>
+    <p class="lede">Every member who has taken the oath, kept here for as long as the Society stands.</p>
+    ${sec("Keeper")}${sec("Knight")}${sec("Squire")}</div>`;
+}
 function renderArmoury(){
   app.innerHTML = `<div class="armoury">
     <nav class="topnav"><a href="#tree">← The Tree</a><a href="${IG}" target="_blank" rel="noopener">Instagram ↗</a></nav>
@@ -1227,7 +1240,7 @@ function renderArmoury(){
       ${armBtn(SHOP_URL,"Claim your cards","Cards arrive soon")}</section>
     <section><h2>Join the Society</h2><p class="sub">Every tale stays free. Members go deeper: they vote on what happens next, see new tales first, and have their names kept on the Roll.</p>
       <div class="tiers">${TIERS.map(t=>`<div class="tier${t.best?" best":""}"><h3>${t.name}</h3><div class="price">${t.price}</div><ul>${t.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>
-      ${armBtn(KOFI_URL,"Take the oath","The doors open soon")}</section>
+      ${armBtn(KOFI_URL,"Take the oath","The doors open soon")} <a class="armlink" href="#roll" style="margin-left:12px">The Roll of the Society</a></section>
   </div>`;
 }
 /* ===== router (plain #name hashes: #tree, #ep-22, #results, #armoury) ===== */
@@ -1237,7 +1250,8 @@ function route(){
   S.note = "";
   if (m) { renderEp(+m[1]); window.scrollTo(0,0); }
   else if (location.hash==="#results") { renderResults(); window.scrollTo(0,0); }
-  else if (location.hash==="#armoury") { renderArmoury(); window.scrollTo(0,0); }
+  else if (location.hash==="#armoury" && (ARMOURY_LIVE||S.owner)) { renderArmoury(); window.scrollTo(0,0); }
+  else if (location.hash==="#roll" && (ARMOURY_LIVE||S.owner)) { renderRoll(); window.scrollTo(0,0); }
   else renderTree();
 }
 window.addEventListener("hashchange", route);
