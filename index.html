@@ -450,12 +450,12 @@ body.txing::after{display:none}
 /* ===== One-line publish switch: tales listed here are open to everyone. ===== */
 /* Tales open to everyone, in the order they were posted on Instagram. The tree grows in this order and numbers tales by it.
    Tales not listed are hidden from the public (the owner sees them at the top as drafts). */
-const POSTED = [1,2,4,8,9,10,5,3,13,11,12,6,15,7,20,22,23,25,28,26,27,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53];
+const POSTED = [1,2,4,8,9,10,5,3,13,11,12,6,15,7,20,22,23,25,28,26,27,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61];
 /* Never shown anywhere (tests, retired). */
 const HIDDEN = [17];
 
 const IG = "https://www.instagram.com/oldbladesociety/";
-const ACC = {1:"#c9a14a",2:"#d0603a",3:"#d8b45a",4:"#8fa37a",5:"#b2453a",6:"#c0703a",7:"#4f9a8a",8:"#c4572e",9:"#b88ac0",10:"#c9a14a",11:"#6fa0c8",12:"#b0503c",13:"#8c6aa8",14:"#d4b48a",15:"#b58a3c",16:"#d6904a",17:"#6aa8a0",18:"#d4a24a",19:"#c87a3a",20:"#c9a14a",21:"#5fb0b0",22:"#e07a3a",23:"#6f9a5a",25:"#b8483a",26:"#d0603a",27:"#8fa37a",28:"#5f8fb0",34:"#3f6fc0",35:"#8c6aa8",36:"#6fa0c8",37:"#c98a3a",38:"#d4a24a",39:"#a8483a",40:"#5fa06a",41:"#7a5ab0",42:"#d6904a",43:"#b0403c",44:"#c07a3a",45:"#6f9ab8",46:"#c9a14a",47:"#5fb08a",48:"#b89a5a",49:"#6fa0c8",50:"#a0a8b8",51:"#8c6aa8",52:"#d0703a",53:"#3fb0a8"};
+const ACC = {1:"#c9a14a",2:"#d0603a",3:"#d8b45a",4:"#8fa37a",5:"#b2453a",6:"#c0703a",7:"#4f9a8a",8:"#c4572e",9:"#b88ac0",10:"#c9a14a",11:"#6fa0c8",12:"#b0503c",13:"#8c6aa8",14:"#d4b48a",15:"#b58a3c",16:"#d6904a",17:"#6aa8a0",18:"#d4a24a",19:"#c87a3a",20:"#c9a14a",21:"#5fb0b0",22:"#e07a3a",23:"#6f9a5a",25:"#b8483a",26:"#d0603a",27:"#8fa37a",28:"#5f8fb0",34:"#3f6fc0",35:"#8c6aa8",36:"#6fa0c8",37:"#c98a3a",38:"#d4a24a",39:"#a8483a",40:"#5fa06a",41:"#7a5ab0",42:"#d6904a",43:"#b0403c",44:"#c07a3a",45:"#6f9ab8",46:"#c9a14a",47:"#5fb08a",48:"#b89a5a",49:"#6fa0c8",50:"#a0a8b8",51:"#8c6aa8",52:"#d0703a",53:"#3fb0a8",54:"#7a9a6a",55:"#c87a3a",56:"#5f8fb0",57:"#d4a24a",58:"#5fa0a0",59:"#6fa05a",60:"#b0603c",61:"#8c6aa8"};
 
 /* Chapters unseal when their sequel is posted: "parentTale:chapterId" -> sequel tale number (that tale must also be in POSTED). */
 const RELEASED = { "1:orders-war": 25, "2:blade-will": 26, "4:beast-collector": 27, "11:land-claims": 36, "13:it-finds": 35, "38:ring-price": 39, "38:beast-ring": 40, "38:shadow-ring": 41, "38:hourglass-ring": 42, "45:amulet-combo": 46 /* , "22:fully-grown": 24 */ };
@@ -743,6 +743,47 @@ const EPS = [
   cap:["Deep in the night market sits a blind witch with six inks before her. Each grants a power, but only one may be thine. Which ink wilt thou wear?"],
   next:[["ink-spreads", "The Ink Spreads", "A month later, the tattoo has grown past your wrist, and it is still growing."],
         ["ink-witch", "What The Witch Saw", "The blind witch never needed eyes. She saw exactly who you would become."]]},
+ {n:54,t:"The Sleeping Titans",hook:"Seven Titans Sleep Beneath The World. Wake One And It Fights For You.",
+  o:["The Walking Mountain", "The Lighthouse Leviathan", "The Moon Moth", "The Cathedral King", "The Gravedigger", "The Root Mother", "Pip"],
+  cap:["Beneath the world, seven titans have slept since before the first kingdom. Wake one and it fights for thee until the end of thy days. Choose which one stirs."],
+  next:[["titan-throne", "The Titans' Throne", "Seven titans woke, and only one of them can rule."],
+        ["titan-hunger", "What The Titan Eats", "Your titan has been awake for a week. It is getting hungry."]]},
+ {n:55,t:"The Dwarf Smith's Gauntlets",hook:"A Dwarf Smith Forged Six Gauntlets. Pick One.",
+  o:["The Rewind Gauntlet", "The Thief's Gauntlet", "The Reaper's Gauntlet", "The Mason's Gauntlet", "The Warden's Gauntlet", "The Mourner's Gauntlet"],
+  s:["Undo The Last Minute, Once A Day", "Steal Any Skill With A Handshake", "See How Long Anyone Has Left", "Any Wall You Touch Becomes A Door", "Whoever You Touch Obeys For An Hour", "Bring Back One Person, Just Once"],
+  cap:["Deep under the mountain, an old dwarf smith hammered six gauntlets, each with a power no king could buy. Only one hand may wear one. Which wilt thou put on?"],
+  next:[["gauntlet-smith", "The Smith's Price", "The dwarf never said what the forge took from him. Now he wants it back from you."],
+        ["gauntlet-stuck", "It Won't Come Off", "A year later, you try to take the gauntlet off. Your hand is no longer underneath."]]},
+ {n:56,t:"The Ghost Jailer's Keys",hook:"A Ghost Jailer Holds Six Keys. Each Opens Another World. Step Through One. You Can Never Come Back.",
+  o:["The Hollow World", "The Upside-Down Sea", "The Giant's Garden", "The Frozen Moment", "The Painted World", "The Drifting City"],
+  cap:["A ghost jailer keeps six keys, and behind every door lies another world. Step through and the door is gone forever. Which world will be thine?"],
+  next:[["keys-behind", "What Waits Behind", "The door closed behind you. This is your life now."],
+        ["keys-jailer", "The Jailer's Seventh Key", "The jailer kept one key for himself, and it opens the door you came through."]]},
+ {n:57,t:"The Monk's Candles",hook:"An Old Monk Guards Six Candles. Pick One.",
+  o:["The Candle Of Sight", "The Treasure Candle", "The Drowned Candle", "The Candle Of Truth", "The Monster's Bane", "The Shadow Candle"],
+  s:["See Through Walls", "Find Any Treasure", "Speak With The Dead", "Make Anyone Tell The Truth", "Burn Away Any Monster", "Your Shadow Fights For You"],
+  cap:["In a monastery at the edge of the world, an old monk guards six candles that have never gone out. He will let thee carry one into the dark. Which flame is thine?"],
+  next:[["candle-out", "When The Flame Goes Out", "The candle is burning low, and the monk never told you what happens when it ends."]]},
+ {n:58,t:"The Ferryman Of The Dead",hook:"The Ferryman Of The Dead Offers Six Coins. Pick One.",
+  o:["The Bloodless Coin", "The Traveller's Coin", "The Gambler's Coin", "The Wild Coin", "The Heart Coin", "The Truth Coin"],
+  s:["Never Die In Battle", "Speak Every Language", "Luck That Never Runs Out", "Talk To Animals", "Be Loved By Everyone", "Know When Anyone Lies"],
+  cap:["On the black river, the ferryman of the dead holds out six coins. Each buys a gift in the land of the living. Take one, and pay him back later."],
+  next:[["coin-spent", "The Coin Is Spent", "The ferryman has come back across the river, and he wants his payment."]]},
+ {n:59,t:"The Druid's Seeds",hook:"An Ancient Druid Holds Six Seeds. Plant One.",
+  o:["The Echo Seed", "The Thorn Seed", "The Memory Seed", "The Wanderer's Seed", "The Stag Seed", "The Swarm Seed", "The Pumpkin Seed"],
+  s:["Grow A Second You", "Liars Grow Thorns", "Relive Any Day Of Your Life", "Every Step Grows A Garden", "Become A Great Stag", "Command Every Insect", "You Become A Pumpkin"],
+  cap:["An ancient druid opens his hand and six seeds lie in his palm. Plant one, and whatever grows is thine forever. Which seed goes in the ground?"],
+  next:[["seed-harvest", "The Harvest", "Whatever you planted has finished growing, and it is far bigger than the druid promised."]]},
+ {n:60,t:"The Collector's Glass Eyes",hook:"A One-Eyed Collector Sells Six Glass Eyes. Look Through One.",
+  o:["The Weaver's Eye", "The Eye Of Ages", "The Hunger Eye", "The Eye Of The Hidden Folk", "The Singer's Eye", "The Dreamer's Eye", "The Googly Eye"],
+  s:["See The Threads Between People", "See Any Place As It Once Was", "See What Anyone Wants Most", "See The Tiny Kingdoms Around You", "See Sound As Colour", "See What Everyone Is Dreaming", "Everyone Takes You Seriously"],
+  cap:["A one-eyed collector lays six glass eyes on velvet. Look through one and the world will never look the same again. Which eye wilt thou look through?"],
+  next:[["eye-back", "What The Collector Saw", "You looked through the eye. Something looked back."]]},
+ {n:61,t:"The Wizard's Familiars",hook:"An Old Wizard Is Retiring. His Six Familiars Need A New Master. Pick One.",
+  o:["The Raven", "The Hatchling", "The Ghost Cat", "The Star Fox", "The Sun Owl", "Gerald"],
+  s:["Whispers Every Secret", "A Dragon That Grows With You", "Walk Through Walls", "Never Get Lost, Anywhere", "See Through Any Disguise", "Does Nothing. Loves You Anyway."],
+  cap:["The old wizard is finally retiring, and his six familiars need a new master. Only one will follow thee home. Which one is thine?"],
+  next:[["familiar-grown", "A Year Together", "A year later, your familiar has changed, and so have you."]]},
 ];
 const BY = Object.fromEntries(EPS.map(e=>[e.n,e]));
 
