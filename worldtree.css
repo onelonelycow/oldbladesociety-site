@@ -1,0 +1,109 @@
+/* ===== World Tree: the tree page as a living, zoomable tree ===== */
+body.wt-on{overflow:hidden;overscroll-behavior:none;touch-action:none}
+body.wt-on .backdrop{display:none}
+.wt-stage{position:fixed;inset:0;z-index:1;overflow:clip;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:
+    radial-gradient(ellipse 60% 45% at 78% 8%,rgba(240,213,138,.10),transparent 60%),
+    radial-gradient(ellipse 90% 70% at 50% 40%,#21160d 0%,#140d08 55%,#0b0705 100%)}
+.wt-stage.dragging{cursor:grabbing}
+.wt-sky{position:absolute;inset:-60px;pointer-events:none;opacity:.7;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%,#f0d58a 60%,transparent 100%),radial-gradient(1px 1px at 27% 9%,#e8dcc2 60%,transparent 100%),
+    radial-gradient(1.4px 1.4px at 41% 22%,#f0d58a 60%,transparent 100%),radial-gradient(1px 1px at 58% 6%,#e8dcc2 60%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 69% 16%,#e8dcc2 60%,transparent 100%),radial-gradient(1px 1px at 83% 27%,#f0d58a 60%,transparent 100%),
+    radial-gradient(1.3px 1.3px at 91% 11%,#e8dcc2 60%,transparent 100%),radial-gradient(1px 1px at 6% 34%,#e8dcc2 60%,transparent 100%),
+    radial-gradient(1px 1px at 35% 38%,#f0d58a 60%,transparent 100%),radial-gradient(1px 1px at 76% 42%,#e8dcc2 60%,transparent 100%);
+  background-size:520px 520px}
+.wt-sky::after{content:"";position:absolute;right:9%;top:7%;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 42% 40%,#f6e7bd 0%,#e0c27a 38%,rgba(224,194,122,.25) 62%,transparent 72%);
+  box-shadow:0 0 120px 40px rgba(240,213,138,.08);opacity:.32}
+
+.wt-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;padding:0}
+.wt-world::before{display:none}
+.wt-svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.wt-flies circle{fill:#f0d58a;opacity:.0;animation:wtfly 5s ease-in-out infinite}
+@keyframes wtfly{0%,100%{opacity:0}45%{opacity:.85}60%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.wt-flies circle{animation:none;opacity:.35}}
+
+/* medallions: reuse the page's .med / .plaque styles, positioned by their centre */
+.wt-world .node.wt-node{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;
+  width:var(--nw);margin:0;transform:translate(-50%,calc(var(--med) / -2));z-index:2;grid-template-columns:none}
+.wt-world .wt-tale{--med:160px;--nw:250px}
+.wt-world .wt-seq{--med:112px;--nw:210px}
+.wt-world .node .med{grid-row:auto}
+.wt-world .node .plaque{margin-top:16px;font-size:17px;justify-self:auto;white-space:normal;max-width:240px}
+.wt-world .wt-seq .plaque{font-size:15px;color:var(--gilt-hi)}
+.wt-world .wt-seq .med .num{font-size:10px}
+.wt-world .your-pick{font-size:13px;margin-top:6px}
+.wt-world .sealed .plaque{font-size:15px}
+
+/* buds: the parts still to come */
+.wt-bud{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:170px;z-index:1;cursor:pointer}
+.wt-bud.peek,.wt-bud:hover{z-index:3}
+.wt-wax{display:block;width:58px;height:58px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));transition:transform .2s}
+.wt-wax svg{width:100%;height:100%;display:block}
+.wt-wax text{font-family:"Cinzel Decorative","Cinzel",Georgia,serif;font-weight:900;font-size:26px;fill:#f0c9a4;opacity:.9}
+.wt-bud:hover .wt-wax{transform:scale(1.08)}
+.wt-bud-t{margin-top:8px;font-family:var(--f-title);font-size:14px;line-height:1.2;letter-spacing:.03em;color:var(--vellum-dim);
+  background:rgba(18,12,8,.78);border:1px dashed rgba(201,161,74,.28);padding:4px 8px;border-radius:2px;opacity:0;transition:opacity .25s}
+.wt-bud-t::after{content:" · to come";font-family:var(--f-body);font-style:italic;font-size:12px}
+.wt-bud.peek .wt-bud-t,.wt-bud:hover .wt-bud-t{opacity:1}
+
+.wt-rootlabel{position:absolute;transform:translateX(-50%);text-align:center;font-family:var(--f-title);letter-spacing:.34em;text-transform:uppercase;
+  font-size:22px;color:var(--vellum-dim);white-space:nowrap;pointer-events:none}
+.wt-rootlabel small{display:block;margin-top:6px;font-family:var(--f-body);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:20px;opacity:.8}
+
+/* level of detail: far away the tree reads as a tree; titles appear as you come closer */
+.lod-far .wt-world .plaque,.lod-far .wt-world .your-pick,.lod-far .wt-world .med .num,.lod-far .wt-bud-t,.lod-far .wt-rootlabel small{opacity:0;pointer-events:none}
+.lod-mid .wt-world .wt-seq .plaque,.lod-mid .wt-world .your-pick{opacity:0;pointer-events:none}
+.wt-world .plaque,.wt-world .your-pick,.wt-world .med .num{transition:opacity .3s}
+.lod-far .wt-world .med{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--acc) 80%,transparent)}
+.lod-far .wt-world .node.walked .med{box-shadow:0 0 0 5px var(--gilt-hi),0 0 70px var(--gilt)}
+
+/* the crest floats over the sky, then steps aside once you start exploring */
+.wt-stage .crest.wt-crest{position:absolute;left:0;right:0;top:0;padding:max(18px,env(safe-area-inset-top)) 16px 0;z-index:5;pointer-events:none;
+  transition:opacity .5s ease,transform .5s ease}
+.wt-stage .crest.wt-crest a,.wt-stage .crest.wt-crest button{pointer-events:auto}
+.wt-stage .crest.wt-crest .sigil{width:40px;height:40px;margin-bottom:4px}
+.wt-stage .crest.wt-crest h1{font-size:clamp(28px,6vw,52px);text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.wt-stage .crest.wt-crest p{font-size:16px;max-width:34ch;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.wt-stage.touched .crest.wt-crest{opacity:0;transform:translateY(-14px)}
+.wt-stage.touched .crest.wt-crest *{pointer-events:none}
+
+.wt-ui{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:0 12px max(14px,env(safe-area-inset-bottom));pointer-events:none}
+.wt-hint{font-family:var(--f-body);font-style:italic;font-size:14px;color:var(--vellum-dim);background:rgba(12,8,5,.72);
+  padding:6px 14px;border-radius:20px;border:1px solid rgba(201,161,74,.18);transition:opacity .6s;text-align:center}
+.wt-stage.touched .wt-hint{opacity:0}
+.wt-ctrl{display:flex;gap:4px;padding:5px;border-radius:30px;background:rgba(14,9,6,.86);border:1px solid rgba(201,161,74,.35);
+  box-shadow:0 10px 30px rgba(0,0,0,.6);pointer-events:auto;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.wt-ctrl::-webkit-scrollbar{display:none}
+.wt-ctrl button{appearance:none;cursor:pointer;flex:none;min-width:40px;height:38px;padding:0 13px;border-radius:20px;border:0;background:transparent;
+  font-family:var(--f-title);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--vellum)}
+.wt-ctrl button[data-wt="in"],.wt-ctrl button[data-wt="out"]{font-size:20px;letter-spacing:0;padding:0;width:40px;font-family:Georgia,serif}
+.wt-ctrl button:hover{background:rgba(201,161,74,.14);color:var(--gilt-hi)}
+.wt-ctrl button:focus-visible{outline:2px solid var(--gilt-hi);outline-offset:1px}
+.wt-ctrl button[data-wt="fit"]{color:var(--gilt-hi)}
+@media (max-width:520px){.wt-ctrl button{padding:0 10px;font-size:11px;letter-spacing:.08em}.wt-ctrl button[data-wt="newest"]{display:none}}
+
+/* growing in on the first visit */
+.wt-grow .wt-svg{animation:wtrise 2.2s cubic-bezier(.2,.7,.2,1) both}
+.wt-grow .wt-node,.wt-grow .wt-bud{animation:wtpop .7s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(1.1s + var(--o) * 40ms)}
+@keyframes wtrise{from{clip-path:inset(100% 0 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes wtpop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+
+/* list view: a way back to the living tree */
+.wt-back{appearance:none;cursor:pointer;margin-top:16px;font-family:var(--f-title);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gilt-hi);background:rgba(18,12,8,.7);border:1px solid var(--line);padding:10px 16px;border-radius:2px}
+.wt-back:hover{border-color:var(--gilt)}
+
+@media (min-width:980px){
+  .wt-stage .crest.wt-crest{left:max(32px,env(safe-area-inset-left));right:auto;top:28px;width:min(360px,28vw);text-align:left;padding-top:0}
+  .wt-stage .crest.wt-crest .sigil{margin:0 0 6px}
+  .wt-stage .crest.wt-crest .rule{justify-content:flex-start;margin-left:0;margin-right:0}
+  .wt-stage .crest.wt-crest p{margin:0}
+}
+body.wt-on .sound-btn{top:max(14px,env(safe-area-inset-top));bottom:auto;left:auto;right:max(14px,env(safe-area-inset-right))}
+.lod-far .wt-wax{transform:scale(.55);opacity:.75}
+.lod-mid .wt-wax{transform:scale(.8)}
+.wt-world .node .med{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 40px color-mix(in srgb,var(--acc) 60%,transparent),0 8px 18px var(--shadow)}
