@@ -359,11 +359,11 @@ function wire(stage){
   stage.addEventListener("wheel", ev => {
     ev.preventDefault(); cancelAnimationFrame(V.anim); wakeUI();
     const r = stage.getBoundingClientRect();
-    if (ev.ctrlKey || !ev.shiftKey && Math.abs(ev.deltaX) < 1 && ev.deltaMode !== 0 || ev.ctrlKey){
-      zoomAt(ev.clientX - r.left, ev.clientY - r.top, Math.exp(-ev.deltaY * .01));
-    } else if (Math.abs(ev.deltaX) > 0 && !ev.ctrlKey){
-      V.x -= ev.deltaX; V.y -= ev.deltaY; bound(); apply();                       /* two-finger trackpad pan */
-    } else zoomAt(ev.clientX - r.left, ev.clientY - r.top, Math.exp(-ev.deltaY * .0022));
+    const px = ev.clientX - r.left, py = ev.clientY - r.top;
+    const mouse = ev.deltaMode !== 0 || (ev.deltaX === 0 && Number.isInteger(ev.deltaY) && Math.abs(ev.deltaY) >= 50);
+    if (ev.ctrlKey) zoomAt(px, py, Math.exp(-ev.deltaY * .012));                  /* trackpad pinch */
+    else if (mouse) zoomAt(px, py, Math.exp(-clamp(ev.deltaY * (ev.deltaMode ? 33 : 1), -120, 120) * .0028));  /* mouse wheel */
+    else { V.x -= ev.deltaX; V.y -= ev.deltaY; bound(); apply(); }                 /* two-finger trackpad scroll pans */
   }, { passive: false });
   stage.addEventListener("dblclick", ev => {
     if (ev.target.closest("a")) return;
@@ -378,18 +378,56 @@ window.addEventListener("click", ev => {
   if (!V.stage || !document.body.classList.contains("wt-on")) return;
   if (!ev.target.closest(".wt-stage")) return;
   if (V.moved){ ev.preventDefault(); ev.stopImmediatePropagation(); V.moved = false; return; }
+  if (ev.target.closest(".wt-ui, .wt-crest")) return;
   const a = ev.target.closest(".wt-world a.med, .wt-world a.plaque");
   const bud = ev.target.closest(".wt-bud");
-  const node = (a || bud)?.closest(".wt-node, .wt-bud");
-  if (!node) return;
-  const big = node.querySelector(".med, .wt-wax").getBoundingClientRect().width;
-  if (bud || big < 92){
+  if (bud){
     ev.preventDefault(); ev.stopImmediatePropagation(); wakeUI();
-    const x = parseFloat(node.style.left), y = parseFloat(node.style.top);
-    flyTo(centreOn(x, y, Math.max(V.s, bud ? 1.05 : .95)), 700);
-    if (bud) bud.classList.add("peek"), setTimeout(() => bud.classList.remove("peek"), 2600);
+    flyTo(centreOn(parseFloat(bud.style.left), parseFloat(bud.style.top), Math.max(V.s, .9)), 650);
+    bud.classList.add("peek"); setTimeout(() => bud.classList.remove("peek"), 3000);
+    return;
   }
+  const node = a?.closest(".wt-node");
+  if (!node){ if (ev.target.closest(".wt-world, .wt-stage")) select(-1); return; }
+  const i = NAV.indexOf(node);
+  const big = node.querySelector(".med").getBoundingClientRect().width;
+  if (i === SEL && big >= 90) return;                                              /* second tap on the chosen tale opens it */
+  ev.preventDefault(); ev.stopImmediatePropagation(); wakeUI();
+  select(i);
 }, true);
+
+/* ======================= choosing a tale: the card ======================= */
+let NAV = [], SEL = -1;
+function select(i, fly = true){
+  if (!V.stage) return;
+  NAV[SEL]?.classList.remove("sel");
+  SEL = i;
+  const card = $(".wt-card", V.stage);
+  if (i < 0 || !NAV[i]){ SEL = -1; card.hidden = true; V.stage.classList.remove("has-sel"); return; }
+  const el = NAV[i]; el.classList.add("sel");
+  const n = +el.dataset.n, e = BY[n], parent = SEQ[n];
+  const main = $(".wt-card-main", card);
+  main.href = "#ep-" + n; main.style.setProperty("--acc", ACC[n] || "#c9a14a");
+  $("img", main).src = img(n, 0);
+  $(".k", main).textContent = parent ? `Tale ${roman(dn(parent))} · continued` : `Tale ${roman(dn(n))}`;
+  $(".t", main).textContent = e.t;
+  $(".h", main).textContent = e.hook;
+  $("[data-wt=prev]", card).disabled = i === 0;
+  $("[data-wt=next]", card).disabled = i === NAV.length - 1;
+  $(".wt-pos", card).textContent = `${i + 1} of ${NAV.length}`;
+  card.hidden = false; V.stage.classList.add("has-sel");
+  if (fly){
+    const vh = V.stage.clientHeight, cardH = card.offsetHeight + ($(".wt-ctrl", V.stage)?.offsetHeight || 0) + 40;
+    const s = clamp(Math.max(V.s, .72), .72, 1.1), x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+    const room = vh - cardH;                                                     /* centre the medallion in the space above the card */
+    flyTo({ s, x: V.stage.clientWidth / 2 - x * s, y: Math.max(80, room * .5) - y * s }, 750);
+  }
+}
+function openSel(){
+  const el = NAV[SEL]; if (!el) return;
+  const n = +el.dataset.n, med = $(".med", el);
+  if (typeof playTransition === "function") playTransition(n, med); else location.hash = "#ep-" + n;
+}
 
 /* keyboard: arrows pan, +/- zoom, 0 fits; tabbing to a medallion brings it into view */
 window.addEventListener("keydown", ev => {
@@ -398,6 +436,9 @@ window.addEventListener("keydown", ev => {
   if (k === "+" || k === "=") zoomAt(vw / 2, vh / 2, 1.3);
   else if (k === "-" || k === "_") zoomAt(vw / 2, vh / 2, 1 / 1.3);
   else if (k === "0") flyTo(fitView(), 600);
+  else if (SEL >= 0 && (k === "ArrowLeft" || k === "ArrowRight")) select(clamp(SEL + (k === "ArrowRight" ? 1 : -1), 0, NAV.length - 1));
+  else if (SEL >= 0 && k === "Enter" && !ev.target.closest?.("a,button")) openSel();
+  else if (k === "Escape") select(-1);
   else if (k.startsWith("Arrow")){ const d = 90; V.x += k === "ArrowLeft" ? d : k === "ArrowRight" ? -d : 0; V.y += k === "ArrowUp" ? d : k === "ArrowDown" ? -d : 0; bound(); apply(); }
   else return;
   ev.preventDefault(); wakeUI();
@@ -438,7 +479,15 @@ function renderWorld(){
   if (crest){ crest.classList.add("wt-crest"); stage.appendChild(crest); }
   const ui = document.createElement("div");
   ui.className = "wt-ui";
-  ui.innerHTML = `<div class="wt-hint">Drag to wander · pinch or scroll to zoom · tap a medallion</div>
+  ui.innerHTML = `<div class="wt-start"><button type="button" class="wt-walk" data-wt="walk">✦ Walk the tree from the roots</button>
+      <div class="wt-hint">or tap any glowing medallion · drag to wander · pinch to zoom</div></div>
+    <div class="wt-card" hidden>
+      <button type="button" class="wt-step" data-wt="prev" aria-label="Previous tale">‹</button>
+      <a class="wt-card-main" href="#ep-0"><img src="" alt=""><span class="wt-card-tx"><span class="k"></span><span class="t"></span><span class="h"></span><span class="go">Open the tale →</span></span></a>
+      <button type="button" class="wt-step" data-wt="next" aria-label="Next tale">›</button>
+      <button type="button" class="wt-x" data-wt="close" aria-label="Close">×</button>
+      <span class="wt-pos" aria-hidden="true"></span>
+    </div>
     <div class="wt-ctrl" role="toolbar" aria-label="Tree view">
       <button type="button" data-wt="out" aria-label="Zoom out">−</button>
       <button type="button" data-wt="fit" aria-label="See the whole tree">✦ Whole tree</button>
@@ -448,6 +497,7 @@ function renderWorld(){
     </div>`;
   stage.appendChild(ui);
   V.stage = stage; V.world = $(".wt-world", stage); V.L = L; V.lod = "";
+  NAV = [...stage.querySelectorAll(".wt-world .wt-node[data-n]")]; SEL = -1;
   wire(stage);
   paintWalked(stage);
 
@@ -456,7 +506,7 @@ function renderWorld(){
   const saved = SS.get("obs_wt_view", null);
   const back = lastTale && stage.querySelector(`.wt-node[data-n="${lastTale}"]`);
   const firstTime = !SS.get("obs_wt_seen", false);
-  if (back){ Object.assign(V, centreOn(parseFloat(back.style.left), parseFloat(back.style.top), Math.max(.9, saved?.s || 0))); stage.classList.add("touched"); }
+  if (back){ Object.assign(V, centreOn(parseFloat(back.style.left), parseFloat(back.style.top), Math.max(.9, saved?.s || 0))); stage.classList.add("touched"); requestAnimationFrame(() => requestAnimationFrame(() => select(NAV.indexOf(back), false))); }
   else if (saved && saved.w === innerWidth && saved.h === innerHeight && !firstTime){ Object.assign(V, { x: saved.x, y: saved.y, s: clamp(saved.s, V.min, V.max) }); if (Math.abs(saved.s - fit.s) > .02) stage.classList.add("touched"); }
   else Object.assign(V, fit);
   apply();
@@ -472,10 +522,18 @@ document.addEventListener("click", ev => {
   else if (w === "out") zoomAt(vw / 2, vh / 2, 1 / 1.45), wakeUI();
   else if (w === "fit"){ flyTo(fitView(), 800); V.stage.classList.remove("touched"); }
   else if (w === "newest"){
-    const n = POSTED[POSTED.length - 1], el = V.stage.querySelector(`.wt-node[data-n="${n}"]`);
-    if (el){ flyTo(centreOn(parseFloat(el.style.left), parseFloat(el.style.top), 1), 900); wakeUI(); }
+    const n = POSTED[POSTED.length - 1], i = NAV.findIndex(el => +el.dataset.n === n);
+    if (i >= 0){ select(i); wakeUI(); }
   }
+  else if (w === "walk"){ select(0); wakeUI(); }
+  else if (w === "prev" && SEL > 0) select(SEL - 1);
+  else if (w === "next" && SEL < NAV.length - 1) select(SEL + 1);
+  else if (w === "close") select(-1);
   else if (w === "list"){ LS.set("obs_tree_view", "list"); renderTree(); window.scrollTo(0, 0); }
+});
+document.addEventListener("click", ev => {
+  const m = ev.target.closest(".wt-card-main"); if (!m || ev.metaKey || ev.ctrlKey) return;
+  ev.preventDefault(); openSel();
 });
 document.addEventListener("click", ev => {
   if (!ev.target.closest("[data-wt-world]")) return;
