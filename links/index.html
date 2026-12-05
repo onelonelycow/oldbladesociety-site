@@ -28,9 +28,9 @@ h1{font-family:"Cinzel Decorative",Georgia,serif;font-size:26px;letter-spacing:.
 .link img{width:54px;height:54px;object-fit:cover;border-radius:50%;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.55)}
 .link b{display:block;font-family:Cinzel,Georgia,serif;font-weight:600;font-size:16px;color:var(--gilt-hi);letter-spacing:.02em}
 .link span{display:block;font-size:14.5px;color:var(--vellum-dim)}
-.link.hero{flex-direction:column;align-items:stretch;padding:0;overflow:hidden}
-.link.hero img{width:100%;height:190px;border-radius:0;border:0;border-bottom:1px solid var(--line)}
-.link.hero div{padding:12px 14px 14px}
+.link.hero{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.link.hero img.banner{width:100%;height:170px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);object-fit:cover}
+.link.hero .row{display:flex;align-items:center;gap:14px;padding:12px 14px 14px}
 .soon{opacity:.55;pointer-events:none}
 .soon b::after{content:" · opening soon";font-family:"IM Fell English",Georgia,serif;font-weight:400;font-style:italic;font-size:13px;color:var(--vellum-dim)}
 .owner{margin:0 0 16px;font-size:13px;color:#f0b08a;border:1px dashed #b5392e;border-radius:8px;padding:6px 8px}
@@ -44,7 +44,6 @@ footer a{color:var(--vellum-dim)}
   <p class="tag">Every tale is a choice. Every relic, a story.</p>
   <div id="owner"></div>
   <nav class="links" id="links" aria-label="Society links"></nav>
-  <footer>Tales are free, always. <a href="/">oldbladesociety</a></footer>
 </main>
 <script>
 /* Flip ARMOURY_LIVE to true (same switch as the main site) to open the shop and membership links. */
@@ -56,8 +55,8 @@ let owner = false;
 try { owner = new URLSearchParams(location.search).get("owner") === "ashenthrone"; } catch (e) {}
 const open = ARMOURY_LIVE || owner;
 const L = [
-  {href:"/", img:"/img/seals/book.png", t:"The Tree of Tales", s:"Every tale and every choice, from the first ring to the newest relic."},
-  {href:"/wallpapers/", img:"/img/seals/painting.png", t:"Free Wallpapers", s:"Pip, Gerald, the Dead King's Rings and more for your lock screen."},
+  {href:"/", banner:"/img/armoury/04_seven_titans_sleep.jpg", bpos:"50% 40%", img:"/img/seals/book.png", t:"The Tree of Tales", s:"Every tale and every choice, from the first ring to the newest relic."},
+  {href:"/wallpapers/", banner:"/img/armoury/05_pip.jpg", bpos:"60% 45%", img:"/img/seals/painting.png", t:"Free Wallpapers", s:"Pip, Gerald, the Dead King's Rings and more for your lock screen."},
   {href:"/#armoury", img:"/img/seals/pouch.png", t:"The Armoury", s:"Art prints and collector cards of the relics you chose.", gated:true, ext:SHOP_URL},
   {href:KOFI_URL+"/tiers", img:"/img/seals/swords.png", t:"Take the Oath", s:"Join the Society. Vote on what it opens next.", gated:true},
   {href:KOFI_URL, img:"/img/seals/chest.png", t:"Keep the Forge Lit", s:"Leave a coin for the Society.", gated:true},
@@ -67,7 +66,7 @@ const box = document.getElementById("links");
 for (const l of L) {
   const a = document.createElement("a");
   const locked = l.gated && !open;
-  a.className = "link" + (l.hero ? " hero" : "") + (locked ? " soon" : "");
+  a.className = "link" + (l.banner ? " hero" : "") + (locked ? " soon" : "");
   a.href = locked ? "#" : (l.ext && open ? l.ext : l.href);
   if (/^https?:/.test(a.getAttribute("href"))) { a.target = "_blank"; a.rel = "noopener"; }
   if (locked) a.setAttribute("aria-disabled", "true");
@@ -76,7 +75,13 @@ for (const l of L) {
   const d = document.createElement("div");
   const b = document.createElement("b"); b.textContent = l.t;
   const s = document.createElement("span"); s.textContent = l.s;
-  d.append(b, s); a.append(img, d); box.append(a);
+  d.append(b, s);
+  if (l.banner) {
+    const bn = document.createElement("img"); bn.className = "banner"; bn.src = l.banner; bn.alt = ""; bn.loading = "lazy"; bn.style.objectPosition = l.bpos || "50% 50%";
+    const row = document.createElement("div"); row.className = "row"; row.append(img, d);
+    a.append(bn, row);
+  } else a.append(img, d);
+  box.append(a);
 }
 if (owner && !ARMOURY_LIVE) {
   const o = document.getElementById("owner");
