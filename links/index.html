@@ -29,7 +29,7 @@ h1{font-family:"Cinzel Decorative",Georgia,serif;font-size:26px;letter-spacing:.
 .link b{display:block;font-family:Cinzel,Georgia,serif;font-weight:600;font-size:16px;color:var(--gilt-hi);letter-spacing:.02em}
 .link span{display:block;font-size:14.5px;color:var(--vellum-dim)}
 .link.hero{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
-.link.hero img.banner{width:100%;height:170px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);object-fit:cover}
+.link.hero img.banner{width:100%;height:190px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);object-fit:cover}
 .link.hero .row{display:flex;align-items:center;gap:14px;padding:12px 14px 14px}
 .soon{opacity:.55;pointer-events:none}
 .soon b::after{content:" · opening soon";font-family:"IM Fell English",Georgia,serif;font-weight:400;font-style:italic;font-size:13px;color:var(--vellum-dim)}
@@ -55,7 +55,7 @@ let owner = false;
 try { owner = new URLSearchParams(location.search).get("owner") === "ashenthrone"; } catch (e) {}
 const open = ARMOURY_LIVE || owner;
 const L = [
-  {href:"/", banner:"/img/armoury/04_seven_titans_sleep.jpg", bpos:"30% 88%", img:"/img/seals/book.png", t:"The Tree of Tales", s:"Every tale and every choice, from the first ring to the newest relic."},
+  {href:"/", banner:"/img/armoury/04_seven_titans_sleep.jpg", bpos:"50% 50%", img:"/img/seals/book.png", t:"The Tree of Tales", s:"Every tale and every choice, from the first ring to the newest relic."},
   {href:"/wallpapers/", banner:"/img/armoury/05_pip.jpg", bpos:"60% 45%", img:"/img/seals/painting.png", t:"Free Wallpapers", s:"Pip, Gerald, the Dead King's Rings and more for your lock screen."},
   {href:"/#armoury", img:"/img/seals/pouch.png", t:"The Armoury", s:"Art prints and collector cards of the relics you chose.", gated:true, ext:SHOP_URL},
   {href:KOFI_URL+"/tiers", img:"/img/seals/swords.png", t:"Take the Oath", s:"Join the Society. Vote on what it opens next.", gated:true},
