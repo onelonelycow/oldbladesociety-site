@@ -55,7 +55,7 @@ let owner = false;
 try { owner = new URLSearchParams(location.search).get("owner") === "ashenthrone"; } catch (e) {}
 const open = ARMOURY_LIVE || owner;
 const L = [
-  {href:"/", banner:"/img/armoury/04_seven_titans_sleep.jpg", bpos:"50% 50%", img:"/img/seals/book.png", t:"The Tree of Tales", s:"Every tale and every choice, from the first ring to the newest relic."},
+  {href:"/", banner:"/img/tree_of_tales.jpg", bpos:"50% 40%", img:"/img/seals/book.png", t:"The Tree of Tales", s:"Every tale and every choice, from the first ring to the newest relic."},
   {href:"/wallpapers/", banner:"/img/armoury/05_pip.jpg", bpos:"60% 45%", img:"/img/seals/painting.png", t:"Free Wallpapers", s:"Pip, Gerald, the Dead King's Rings and more for your lock screen."},
   {href:"/#armoury", img:"/img/seals/pouch.png", t:"The Armoury", s:"Art prints and collector cards of the relics you chose.", gated:true, ext:SHOP_URL},
   {href:KOFI_URL+"/tiers", img:"/img/seals/swords.png", t:"Take the Oath", s:"Join the Society. Vote on what it opens next.", gated:true},
