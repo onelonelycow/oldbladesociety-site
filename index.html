@@ -451,12 +451,12 @@ body.txing::after{display:none}
 /* ===== One-line publish switch: tales listed here are open to everyone. ===== */
 /* Tales open to everyone, in the order they were posted on Instagram. The tree grows in this order and numbers tales by it.
    Tales not listed are hidden from the public (the owner sees them at the top as drafts). */
-const POSTED = [1,2,4,8,9,10,5,3,13,11,12,6,15,7,20,22,23,25,28,26,27,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66];
+const POSTED = [1,2,4,8,9,10,5,3,13,11,12,6,15,7,20,22,23,25,28,26,27,34,36,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69];
 /* Never shown anywhere (tests, retired). */
 const HIDDEN = [17];
 
 const IG = "https://www.instagram.com/oldbladesociety/";
-const ACC = {1:"#c9a14a",2:"#d0603a",3:"#d8b45a",4:"#8fa37a",5:"#b2453a",6:"#c0703a",7:"#4f9a8a",8:"#c4572e",9:"#b88ac0",10:"#c9a14a",11:"#6fa0c8",12:"#b0503c",13:"#8c6aa8",14:"#d4b48a",15:"#b58a3c",16:"#d6904a",17:"#6aa8a0",18:"#d4a24a",19:"#c87a3a",20:"#c9a14a",21:"#5fb0b0",22:"#e07a3a",23:"#6f9a5a",25:"#b8483a",26:"#d0603a",27:"#8fa37a",28:"#5f8fb0",34:"#3f6fc0",35:"#8c6aa8",36:"#6fa0c8",37:"#c98a3a",38:"#d4a24a",39:"#a8483a",40:"#5fa06a",41:"#7a5ab0",42:"#d6904a",43:"#b0403c",44:"#c07a3a",45:"#6f9ab8",46:"#c9a14a",47:"#5fb08a",48:"#b89a5a",49:"#6fa0c8",50:"#a0a8b8",51:"#8c6aa8",52:"#d0703a",53:"#3fb0a8",54:"#7a9a6a",55:"#c87a3a",56:"#5f8fb0",57:"#d4a24a",58:"#5fa0a0",59:"#6fa05a",60:"#b0603c",61:"#8c6aa8",62:"#c9a14a",63:"#b88a4a",64:"#a8483a",65:"#4f9a8a",66:"#5f9a5a"};
+const ACC = {1:"#c9a14a",2:"#d0603a",3:"#d8b45a",4:"#8fa37a",5:"#b2453a",6:"#c0703a",7:"#4f9a8a",8:"#c4572e",9:"#b88ac0",10:"#c9a14a",11:"#6fa0c8",12:"#b0503c",13:"#8c6aa8",14:"#d4b48a",15:"#b58a3c",16:"#d6904a",17:"#6aa8a0",18:"#d4a24a",19:"#c87a3a",20:"#c9a14a",21:"#5fb0b0",22:"#e07a3a",23:"#6f9a5a",25:"#b8483a",26:"#d0603a",27:"#8fa37a",28:"#5f8fb0",34:"#3f6fc0",35:"#8c6aa8",36:"#6fa0c8",37:"#c98a3a",38:"#d4a24a",39:"#a8483a",40:"#5fa06a",41:"#7a5ab0",42:"#d6904a",43:"#b0403c",44:"#c07a3a",45:"#6f9ab8",46:"#c9a14a",47:"#5fb08a",48:"#b89a5a",49:"#6fa0c8",50:"#a0a8b8",51:"#8c6aa8",52:"#d0703a",53:"#3fb0a8",54:"#7a9a6a",55:"#c87a3a",56:"#5f8fb0",57:"#d4a24a",58:"#5fa0a0",59:"#6fa05a",60:"#b0603c",61:"#8c6aa8",62:"#c9a14a",63:"#b88a4a",64:"#a8483a",65:"#4f9a8a",66:"#5f9a5a",67:"#c0703a",68:"#8c6aa8",69:"#5f8fb0"};
 
 /* Chapters unseal when their sequel is posted: "parentTale:chapterId" -> sequel tale number (that tale must also be in POSTED). */
 const RELEASED = { "1:orders-war": 25, "2:blade-will": 26, "4:beast-collector": 27, "11:land-claims": 36, "13:it-finds": 35, "38:ring-price": 39, "38:beast-ring": 40, "38:shadow-ring": 41, "38:hourglass-ring": 42, "45:amulet-combo": 46, "60:eye-back": 64 /* , "22:fully-grown": 24 */ };
@@ -809,6 +809,21 @@ const EPS = [
   s:["A Light That Never Dies", "Your House Walks", "No Thief Gets In", "Forests Hide You", "Rivers Carry You", "Previous Owner: A Bear"],
   cap:["Going once. Going twice. You've only got enough coin for one lot, and the goblin doesn't do refunds."],
   next:[["auction-fake", "Sold As Seen", "The lot you won isn't quite what Grisk promised, and the real owner wants it back."], ["auction-rival", "The Outbid", "The bidder you beat hasn't forgotten, and they've followed you home."]]},
+ {n:67,t:"The Dragon's Will",hook:"A Dying Dragon Left You Six Stolen Trophies. Take One.",
+  o:["The Lamp-Helm", "The Silver Quiver", "The Raider's Axe", "The Flying Carpet", "The Tusk Necklace", "His Least Favourite Nephew"],
+  s:["See In The Dark", "Your Arrows Never Miss", "Splits Stone Like Wood", "Fly Wherever You Point", "Beasts Bow To You", "Grows Up Hating You"],
+  cap:["Thieves from six kingdoms came for the dragon's gold. None of them left with it, but each left something behind. Now he's leaving one of them to you."],
+  next:[["dragon-heir", "The Other Heirs", "You weren't the only one named in the dragon's will, and the others want your share."], ["dragon-alive", "He Isn't Dead", "The dragon's will was a test. He's watching to see what you took."]]},
+ {n:68,t:"The Blind Tailor's Shadows",hook:"A Blind Tailor Sells Six Stolen Shadows. Wear One.",
+  o:["The Dragon's Shadow", "The Thief King's Shadow", "The Giant's Shadow", "The Saint's Shadow", "The Lost Queen's Shadow", "The Reaper's Shadow", "The Chicken's Shadow"],
+  s:["Armies Flee When It Passes", "Slips Through Locked Doors", "It Fights Beside You", "Where It Falls, Wounds Heal", "Nobles Kneel Without Knowing Why", "Death Walks A Step Behind You", "That's It. That's The Power."],
+  cap:["The blind tailor doesn't sew cloth. He sews shadows, and every one of these was stolen from someone who still wants it back."],
+  next:[["tailor-reflections", "The Stolen Reflections", "The blind tailor is back, and this time he stole what the mirrors saw."], ["tailor-owner", "The Owner Comes Back", "The one your shadow was stolen from has found you, and they want it back."]]},
+ {n:69,t:"The Smuggler's Coat",hook:"A Smuggler Opens Her Coat. Six Forbidden Relics. Take One.",
+  o:["A Djinn In A Lamp", "A Lump Of Golem Clay", "An Obsidian Mirror", "A Pinch Of Unicorn Dust", "A Bottle Of Midnight", "A Hen That Lays Gold"],
+  s:["One Wish From A Grumpy Djinn", "Sculpt Yourself A Bodyguard", "See Through Walls", "Heals Wounds In Seconds", "Pour Out Night At Noon", "Lays Gold, Hates You"],
+  cap:["She's been smuggling forbidden relics past the harbour guards for forty years. Tonight she's opening the coat for you, but you only get one before the watch comes round."],
+  next:[["smuggler-watch", "The Watch Comes Round", "The harbour watch saw what you took, and the captain wants a cut."], ["smuggler-buyer", "The Real Buyer", "That relic was promised to someone else, and they've paid in advance."]]},
 ];
 const BY = Object.fromEntries(EPS.map(e=>[e.n,e]));
 
